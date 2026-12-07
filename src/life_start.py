@@ -16,14 +16,14 @@ LOG_FILE = log_path / "lie.log"
 
 
 def exception_hook(
-    exc_type: type[BaseException],
-    exc_value: BaseException,
-    exc_traceback: TracebackType | None,
+        exc_type: type[BaseException],
+        exc_value: BaseException,
+        exc_traceback: TracebackType | None,
 ) -> None:
 
     logging.critical(
-        "Необработанное исключение",
-        exc_info=(exc_type, exc_value, exc_traceback),
+    "Необработанное исключение",
+    exc_info=(exc_type, exc_value, exc_traceback),
     )
 
     sys.__excepthook__(exc_type, exc_value, exc_traceback)
@@ -33,7 +33,6 @@ def exception_hook(
 
 
 def main() -> None:
-
     logging.basicConfig(
         filename=LOG_FILE,
         encoding="utf-8",

@@ -4,7 +4,7 @@ from unittest.mock import Mock
 import pytest
 
 pytest.importorskip("PyQt6")
-from PyQt6.QtCore import QPoint, QSize, Qt
+from PyQt6.QtCore import QPoint, QSize, Qt, QLine
 from PyQt6.QtGui import QColor, QResizeEvent
 from PyQt6.QtTest import QTest
 from PyQt6.QtWidgets import QWidget
@@ -107,3 +107,27 @@ def test_paint_live_cell(widget, qapp):
     image = pixmap.toImage()
     pixel = round(30 * pixmap.devicePixelRatio())
     assert image.pixelColor(pixel, pixel) == QColor(Qt.GlobalColor.blue)
+
+
+@pytest.mark.parametrize("size", [0, 40], ids=["empty", "nonempty"])
+def test_draw_grid_handles_empty_and_nonempty(widget, monkeypatch, size):
+    monkeypatch.setattr(widget, "width", lambda: size)
+    monkeypatch.setattr(widget, "height", lambda: size)
+    widget.offset_x_px = widget.offset_y_px = 0
+    widget.cell_width_px = widget.cell_height_px = 20
+
+    painter = Mock()
+    widget._draw_grid(painter)
+
+    painter.save.assert_called_once_with()
+    painter.restore.assert_called_once_with()
+
+    if size == 0:
+        painter.drawLines.assert_not_called()
+    else:
+        painter.drawLines.assert_called_once_with(
+            QLine(0, 0, 0, 40),
+            QLine(20, 0, 20, 40),
+            QLine(0, 0, 40, 0),
+            QLine(0, 20, 40, 20),
+        )

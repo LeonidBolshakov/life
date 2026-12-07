@@ -45,7 +45,9 @@ class LifeWidget(QWidget):
 
         self.life_model = life_model
 
-    def paintEvent(self, event: QPaintEvent | None) -> None:
+    def paintEvent(self, a0: QPaintEvent | None) -> None:
+
+        event = a0
 
         if event is None:
             return
@@ -56,7 +58,9 @@ class LifeWidget(QWidget):
         self._draw_life_cells(painter)
         painter.end()
 
-    def resizeEvent(self, event: QResizeEvent | None) -> None:
+    def resizeEvent(self, a0: QResizeEvent | None) -> None:
+
+        event = a0
 
         if event is None:
             return
@@ -70,8 +74,9 @@ class LifeWidget(QWidget):
         super().resizeEvent(event)
         self.fit_population()
 
-    def mousePressEvent(self, event: QtGui.QMouseEvent | None, /) -> None:
+    def mousePressEvent(self, a0: QtGui.QMouseEvent | None) -> None:
 
+        event = a0
         if event is None or not self.press_mouse_enabled:
             return
         point = event.position().toPoint()
@@ -276,7 +281,8 @@ class LifeWidget(QWidget):
 
         painter.save()
         painter.setPen(QColor(Qt.GlobalColor.lightGray))
-        painter.drawLines(lines)
+        if lines:
+            painter.drawLines(lines[0], *lines[1:])
         painter.restore()
 
 

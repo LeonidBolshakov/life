@@ -27,7 +27,6 @@ X_Y_SEPARATOR = ","
 
 
 class ShowLife(QMainWindow):
-
     clear: QPushButton
     edit: QPushButton
     iteration_number: QLabel
